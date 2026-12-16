@@ -474,6 +474,16 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
 .fr-price s { font-size: 14px; color: var(--muted); }
 .fr-price .at { font-size: 13px; color: var(--muted); }
 .soon-tag { font-size: 12px; font-weight: 800; background: var(--red-tint); color: var(--ink); border-radius: 5px; padding: 1px 7px; white-space: nowrap; }
+/* Ben, 2026-12-16: "New design" (washer_db/owner_blend.py: a design under a year on the market; early scores run high).
+   Gold stripe + tint on the row, gold pill with a sparkle; a bigger pill and a note in Details and on model pages. */
+.fr.nd-row { background: #FFFBEA; box-shadow: inset 5px 0 0 var(--gold); }
+.nd-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 900;
+  letter-spacing: .05em; text-transform: uppercase; line-height: 1; border-radius: 999px; padding: 5px 11px 5px 8px; white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(14, 42, 87, .25), 0 0 0 2px rgba(255, 200, 61, .35); }
+.nd-badge svg { flex: none; }
+.nd-badge .nd-since { font-weight: 700; letter-spacing: .02em; text-transform: none; padding-left: 7px; border-left: 1.5px solid rgba(14, 42, 87, .35); }
+.nd-badge.nd-lg { font-size: 14px; padding: 7px 14px 7px 10px; gap: 8px; }
+.nd-note { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--navy); }
 .fr-price .rebate-tag { font-size: 12px; font-weight: 800; background: var(--blue-tint); color: var(--blue-hover); border-radius: 5px; padding: 1px 7px; }
 .fr-acts { display: grid; gap: 6px; grid-column: 3 / -1; grid-template-columns: auto 1fr auto; align-items: center; }
 .fr-acts .others { display: flex; flex-wrap: wrap; gap: 2px 12px; }
