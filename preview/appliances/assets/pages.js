@@ -33,6 +33,8 @@
       return;
     }
     var x = e.target.closest('a[data-xsite]');
-    if (x) window.gtag('event', 'packages_click', { site: 'finder', from: x.dataset.xsite });
+    if (x) { window.gtag('event', 'packages_click', { site: 'finder', from: x.dataset.xsite }); return; }
+    var d = e.target.closest('a[data-deals]');
+    if (d) window.gtag('event', 'deals_click', { site: 'finder', from: from });
   });
 })();

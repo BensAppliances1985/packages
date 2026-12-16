@@ -503,6 +503,13 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
 /* Ben, 2026-11-18: the kitchen package builder gets a gold header button and a gold card in the hero. */
 .top nav a.pkg-nav { background: var(--gold); color: var(--navy); padding: 0 14px; border-radius: var(--radius-sm); font-weight: 800; }
 .top nav a.pkg-nav:hover { background: #fff; color: var(--navy); text-decoration: none; }
+/* Ben, 2026-11-28: Black Friday deals page button and card (build_finder.DEALS_UNTIL). */
+.top nav a.deals-nav { background: var(--red); color: #fff; padding: 0 14px; border-radius: var(--radius-sm); font-weight: 800; }
+.top nav a.deals-nav:hover { background: #fff; color: var(--red); text-decoration: none; }
+.deals-cta { display: flex; align-items: center; gap: 14px; align-self: flex-start; max-width: 100%; padding: 10px 16px; background: var(--red); color: #fff; border-radius: var(--radius-sm); text-decoration: none; box-shadow: 0 8px 20px rgba(6,20,46,.35); }
+.deals-cta:hover { background: #fff; color: var(--red); }
+.deals-cta b { display: block; font-size: 20px; font-weight: 900; font-stretch: 75%; text-transform: uppercase; line-height: 1.05; }
+.deals-cta small { display: block; font-size: 14px; font-weight: 700; margin-top: 2px; }
 .pkg-cta { display: flex; align-items: center; gap: 14px; align-self: flex-start; max-width: 100%; margin-top: 4px; padding: 12px 16px; background: var(--gold); color: var(--navy); border-radius: var(--radius-sm); text-decoration: none; box-shadow: 0 8px 20px rgba(6,20,46,.35); }
 .pkg-cta:hover { background: #fff; color: var(--navy); }
 .pkg-cta svg { flex: none; }
@@ -545,6 +552,10 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   .pkg-cta svg { width: 70px; height: 20px; }
   .pkg-cta b { font-size: 19px; }
   .pkg-cta small { font-size: 13px; }
+  .top nav a.deals-nav { display: none; } /* the hero card sits just below on phones */
+  .deals-cta { align-self: stretch; padding: 10px 12px; }
+  .deals-cta b { font-size: 18px; }
+  .deals-cta small { font-size: 13px; }
   .pkg-go { margin-left: auto; }
   .fh { display: none; }
   .fr { grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "ph main main" "ph score price" "acts acts acts"; gap: 8px 12px; padding: 14px; }
@@ -569,6 +580,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
     <div class="mark"><b>Ben&#x27;s Appliances</b><i aria-hidden="true"></i><span>Appliance Rankings</span></div>
     <nav aria-label="Site">
       <a href="#how">How we score</a>
+      
       <a class="pkg-nav" href="https://packages.bens-appliances.com/" data-xsite="header">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 6.5 H16" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="9" width="8" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         Kitchen Packages</a>
@@ -600,6 +612,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
         <span><b>Kitchen Package Builder</b><small>One brand. Four appliances. Your budget.</small></span>
         <span class="pkg-go" aria-hidden="true">→</span>
       </a>
+      
     </div>
   </div>
 </section>
@@ -672,7 +685,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   <div id="detBody"></div>
 </dialog>
 
-<script type="application/json" id="finder-index">{"built":"2026-11-26T20:30:40+00:00","rules":{"min_reviews":100,"min_fridge_cuft":14,"limited_below":250},"categories":[{"cat":"washer","label":"Washers","count":132,"brands":12,"photos":118,"stores":{"lowes":104,"bestbuy":117,"ajmadison":85}},{"cat":"dryer","label":"Dryers","count":167,"brands":15,"photos":162,"stores":{"lowes":132,"bestbuy":142,"ajmadison":137}},{"cat":"refrigerator","label":"Refrigerators","count":320,"brands":24,"photos":269,"stores":{"lowes":183,"bestbuy":217,"ajmadison":191}},{"cat":"range","label":"Ranges","count":356,"brands":31,"photos":296,"stores":{"lowes":276,"bestbuy":203,"ajmadison":209}},{"cat":"cooktop","label":"Cooktops","count":66,"brands":12,"photos":65,"stores":{"lowes":53,"bestbuy":64,"ajmadison":46}},{"cat":"wall_oven","label":"Wall Ovens","count":95,"brands":12,"photos":89,"stores":{"lowes":57,"bestbuy":93,"ajmadison":49}},{"cat":"dishwasher","label":"Dishwashers","count":120,"brands":18,"photos":115,"stores":{"lowes":109,"bestbuy":92,"ajmadison":99}},{"cat":"microwave","label":"Microwaves","count":140,"brands":29,"photos":127,"stores":{"lowes":107,"bestbuy":101,"ajmadison":100}}],"stores":{"lowes":{"name":"Lowe’s"},"bestbuy":{"name":"Best Buy"},"ajmadison":{"name":"AJ Madison"}}}</script>
+<script type="application/json" id="finder-index">{"built":"2026-12-14T19:37:05+00:00","rules":{"min_reviews":100,"min_fridge_cuft":14,"limited_below":250},"categories":[{"cat":"washer","label":"Washers","count":131,"brands":12,"photos":116,"stores":{"lowes":87,"bestbuy":116,"ajmadison":81}},{"cat":"dryer","label":"Dryers","count":167,"brands":15,"photos":162,"stores":{"lowes":92,"bestbuy":144,"ajmadison":129}},{"cat":"refrigerator","label":"Refrigerators","count":310,"brands":24,"photos":265,"stores":{"lowes":131,"bestbuy":213,"ajmadison":187}},{"cat":"range","label":"Ranges","count":349,"brands":30,"photos":293,"stores":{"lowes":206,"bestbuy":201,"ajmadison":203}},{"cat":"cooktop","label":"Cooktops","count":66,"brands":12,"photos":65,"stores":{"lowes":33,"bestbuy":64,"ajmadison":43}},{"cat":"wall_oven","label":"Wall Ovens","count":96,"brands":12,"photos":90,"stores":{"lowes":28,"bestbuy":91,"ajmadison":49}},{"cat":"dishwasher","label":"Dishwashers","count":116,"brands":17,"photos":112,"stores":{"lowes":84,"bestbuy":92,"ajmadison":96}},{"cat":"microwave","label":"Microwaves","count":139,"brands":29,"photos":126,"stores":{"lowes":92,"bestbuy":102,"ajmadison":98}}],"stores":{"lowes":{"name":"Lowe’s"},"bestbuy":{"name":"Best Buy"},"ajmadison":{"name":"AJ Madison"}}}</script>
 <script>
 (function () {
   'use strict';
@@ -954,6 +967,12 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
     var q = '?cat=' + state.cat + (extra || '');
     if (window.history && history.replaceState) history.replaceState(null, '', q);
   }
+  // "Refrigerator Rankings by Ben's Appliances" once a category is picked or linked (the bare home page keeps its title).
+  var BASE_TITLE = document.title;
+  function catTitle(cat) {
+    var c = INDEX.categories.filter(function (x) { return x.cat === cat; })[0];
+    if (c && /^Appliance /.test(BASE_TITLE)) document.title = BASE_TITLE.replace(/^Appliance/, c.label.replace(/s$/, ''));
+  }
 
   /* ---------- details: Skulytics photos, size, highlights, documents, specs, every store's offer ---------- */
   var det = $('#detDlg'), detCache = {};
@@ -1028,7 +1047,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   /* ---------- events ---------- */
   $('#tabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]'); if (!b || b.dataset.cat === state.cat) return;
-    load(b.dataset.cat); setUrl();
+    load(b.dataset.cat); setUrl(); catTitle(b.dataset.cat);
   });
   $('#filters').addEventListener('click', function (e) {
     var c = e.target.closest('.chip');
@@ -1072,6 +1091,8 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-xsite]');
     if (a && typeof window.gtag === 'function') window.gtag('event', 'packages_click', { site: 'finder', from: a.dataset.xsite, category: state.cat });
+    var d = e.target.closest('a[data-deals]');
+    if (d && typeof window.gtag === 'function') window.gtag('event', 'deals_click', { site: 'finder', from: d.dataset.deals, category: state.cat });
   });
   if (window.matchMedia) {
     var narrow = window.matchMedia('(max-width: 1100px)');
@@ -1083,7 +1104,19 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   // ?cat=<category>&item=<row id>&style=<type>&store=<store> (video descriptions, deals posts).
   var qs = {};
   location.search.replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var kv = p.split('='); qs[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')); });
-  var first = INDEX.categories.some(function (c) { return c.cat === qs.cat; }) ? qs.cat : INDEX.categories[0].cat;
+  // Also ?category= and #hash, in the old rankings site's words (YouTube: ?category=fridges, ?category=cooking).
+  // Case-insensitive, '-' = '_'; anything unknown falls through to the first tab.
+  var ALIAS = { fridge: 'refrigerator', fridges: 'refrigerator', refrigerators: 'refrigerator', refrigeration: 'refrigerator',
+    cooking: 'range', ranges: 'range', stove: 'range', stoves: 'range', oven: 'range', ovens: 'range', cooktops: 'cooktop',
+    wall_ovens: 'wall_oven', walloven: 'wall_oven', wallovens: 'wall_oven', washers: 'washer', washing_machine: 'washer',
+    washing_machines: 'washer', dryers: 'dryer', dishwashers: 'dishwasher', microwaves: 'microwave' };
+  function catFrom(v) {
+    v = String(v || '').trim().toLowerCase().replace(/-/g, '_'); v = ALIAS[v] || v;
+    return INDEX.categories.some(function (c) { return c.cat === v; }) ? v : '';
+  }
+  var asked = catFrom(qs.cat) || catFrom(qs.category) || catFrom(location.hash.replace(/^#/, ''));
+  var first = asked || INDEX.categories[0].cat;
+  if (asked) catTitle(asked);
   load(first, function () {
     if (qs.style) { state.f.styles.add(qs.style); document.querySelectorAll('#filters [data-val]').forEach(function (c) { if (c.dataset.val === qs.style) c.setAttribute('aria-pressed', 'true'); }); }
     if (qs.store && STORES[qs.store]) {

@@ -481,6 +481,13 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
 /* Ben, 2026-11-18: the kitchen package builder gets a gold header button and a gold card in the hero. */
 .top nav a.pkg-nav { background: var(--gold); color: var(--navy); padding: 0 14px; border-radius: var(--radius-sm); font-weight: 800; }
 .top nav a.pkg-nav:hover { background: #fff; color: var(--navy); text-decoration: none; }
+/* Ben, 2026-11-28: Black Friday deals page button and card (build_finder.DEALS_UNTIL). */
+.top nav a.deals-nav { background: var(--red); color: #fff; padding: 0 14px; border-radius: var(--radius-sm); font-weight: 800; }
+.top nav a.deals-nav:hover { background: #fff; color: var(--red); text-decoration: none; }
+.deals-cta { display: flex; align-items: center; gap: 14px; align-self: flex-start; max-width: 100%; padding: 10px 16px; background: var(--red); color: #fff; border-radius: var(--radius-sm); text-decoration: none; box-shadow: 0 8px 20px rgba(6,20,46,.35); }
+.deals-cta:hover { background: #fff; color: var(--red); }
+.deals-cta b { display: block; font-size: 20px; font-weight: 900; font-stretch: 75%; text-transform: uppercase; line-height: 1.05; }
+.deals-cta small { display: block; font-size: 14px; font-weight: 700; margin-top: 2px; }
 .pkg-cta { display: flex; align-items: center; gap: 14px; align-self: flex-start; max-width: 100%; margin-top: 4px; padding: 12px 16px; background: var(--gold); color: var(--navy); border-radius: var(--radius-sm); text-decoration: none; box-shadow: 0 8px 20px rgba(6,20,46,.35); }
 .pkg-cta:hover { background: #fff; color: var(--navy); }
 .pkg-cta svg { flex: none; }
@@ -523,6 +530,10 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   .pkg-cta svg { width: 70px; height: 20px; }
   .pkg-cta b { font-size: 19px; }
   .pkg-cta small { font-size: 13px; }
+  .top nav a.deals-nav { display: none; } /* the hero card sits just below on phones */
+  .deals-cta { align-self: stretch; padding: 10px 12px; }
+  .deals-cta b { font-size: 18px; }
+  .deals-cta small { font-size: 13px; }
   .pkg-go { margin-left: auto; }
   .fh { display: none; }
   .fr { grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "ph main main" "ph score price" "acts acts acts"; gap: 8px 12px; padding: 14px; }
@@ -602,4 +613,64 @@ a.ph { text-decoration: none; }
   .lp-head h1 { font-size: 34px; }
   .lp-types { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
   .lp-types a { flex: none; }
+}
+/* Ben, 2026-11-28: these pages have no hero card, so the Black Friday Deals button stays in the phone header. */
+@media (max-width: 720px) {
+  .top nav a.deals-nav { display: flex; padding: 0 10px; }
+}
+
+/* Owner review card on model pages (build_finder_pages.py review_card; spec REVIEW_CARD_HANDOFF.md). All classes rc-. */
+.rc-card { gap: 14px; }
+.rc-top h2 { margin: 0; font-size: 26px; font-weight: 900; font-stretch: 78%; text-transform: uppercase; color: var(--navy); line-height: 1.1; }
+.rc-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rc-badge { font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: var(--radius-sm); }
+.rc-badge.rc-up { background: var(--green-tint); color: var(--green-ink); }
+.rc-badge.rc-down { background: var(--red-tint); color: var(--red); }
+.rc-hero { display: flex; align-items: baseline; gap: 12px; }
+.rc-hero b { font-size: 64px; font-weight: 900; font-stretch: 80%; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+.rc-hero span { font-size: 17px; font-weight: 700; color: var(--muted); }
+.rc-split { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.rc-split i, .rc-key i { display: block; }
+.rc-s { background: var(--green); } .rc-m { background: #B3BCC9; } .rc-d { background: var(--red); }
+.rc-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+.rc-key span { display: inline-flex; align-items: center; gap: 6px; }
+.rc-key i { width: 10px; height: 10px; border-radius: 2px; }
+.rc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rc-tile { background: var(--raised); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 12px 14px; display: grid; gap: 2px; }
+.rc-tile small { font-size: 14px; color: var(--muted); font-weight: 700; }
+.rc-tile b { font-size: 28px; font-weight: 900; font-stretch: 80%; color: var(--text); font-variant-numeric: tabular-nums; }
+.rc-tile span { font-size: 13px; color: var(--muted); }
+.rc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.rc-card h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); }
+.rc-ok, .rc-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 13px; color: #fff; vertical-align: 1px; }
+.rc-ok { background: var(--green); } .rc-no { background: var(--red); }
+.rc-avgnote { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.rc-avgnote em, .rc-track em { display: block; width: 2px; height: 16px; background: var(--muted); }
+.rc-rows { display: grid; }
+.rc-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 48px; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.rc-row b { text-align: right; font-variant-numeric: tabular-nums; }
+.rc-track { position: relative; height: 10px; background: var(--track); border-radius: 5px; }
+.rc-track i { position: absolute; left: 0; top: 0; height: 10px; border-radius: 0 5px 5px 0; }
+.rc-track em { position: absolute; top: -3px; }
+.rc-g { background: var(--green); } .rc-r { background: var(--red); }
+.rc-time { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 10px; }
+.rc-chart { display: flex; align-items: flex-end; gap: 16px; height: 190px; padding: 0 24px; border-bottom: 1px solid var(--border); }
+.rc-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.rc-col b { font-size: 17px; font-weight: 800; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.rc-col i { display: block; width: min(72px, 80%); background: var(--green); border-radius: 4px 4px 0 0; }
+.rc-col span { position: absolute; bottom: -24px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.rc-time { padding-bottom: 26px; }
+.rc-br { display: none; }
+@media (max-width: 640px) {
+  .rc-tiles { gap: 6px; }
+  .rc-tile { padding: 10px; }
+  .rc-tile small { font-size: 12px; line-height: 1.25; }
+  .rc-tile b { font-size: 22px; }
+  .rc-tile span { font-size: 12px; line-height: 1.25; }
+  .rc-br { display: inline; }
+  .rc-col span { bottom: -38px; font-size: 12px; line-height: 1.2; text-align: center; }
+  .rc-time { padding-bottom: 40px; }
+  .rc-row { grid-template-columns: 120px minmax(0, 1fr) 40px; font-size: 14px; }
+  .rc-hero b { font-size: 52px; }
+  .rc-chart { padding: 0 4px; gap: 8px; }
 }
